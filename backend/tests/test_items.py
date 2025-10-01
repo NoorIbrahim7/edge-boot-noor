@@ -23,13 +23,14 @@ async def test_items_create_and_list_ordering() -> None:
         r2 = await client.post("/items", json={"text": "second"})
         assert r2.status_code == 201
         item2 = r2.json()
+        
 
         # list should return most recent first
         rlist = await client.get("/items")
         assert rlist.status_code == 200
         data = rlist.json()
         assert [d["id"] for d in data] == [item2["id"], item1["id"]]
-
+    
 
 @pytest.mark.asyncio
 async def test_items_reject_empty_text() -> None:
